@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B.Tech CGPA Calculator & Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f8;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    input[type="number"] {
+      width: 100px;
+      padding: 8px;
+      margin: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>B.Tech CGPA Calculator</h1>
+    <p>Enter your SGPA for each semester (leave blank for ongoing semesters):</p>
+
+    <div id="sgpa-inputs"></div>
+
+    <button onclick="calculateCGPA()">Calculate CGPA</button>
+    <button onclick="resetForm()">Reset</button>
+
+    <div class="result" id="cgpa-result"></div>
+
+    <hr>
+
+    <h2>SGPA/CGPA ↔ Percentage Converter</h2>
+    <input type="number" id="value" placeholder="Enter SGPA/CGPA">
+    <button onclick="toPercentage()">Convert to %</button>
+    <button onclick="toCGPA()">Convert to CGPA</button>
+    <div class="result" id="convert-result"></div>
+
+    <footer>
+      <p>Designed and Developed by <strong>Kavya Vejarla</strong></p>
+    </footer>
+  </div>
+
+  <script>
+    // Generate 8 SGPA input fields
+    const sgpaContainer = document.getElementById("sgpa-inputs");
+    for (let i = 1; i <= 8; i++) {
+      sgpaContainer.innerHTML += `<input type="number" id="sgpa${i}" min="0" max="10" step="0.01" placeholder="SGPA ${i}">`;
+    }
+
+    function calculateCGPA() {
+      let total = 0, count = 0;
+      for (let i = 1; i <= 8; i++) {
+        let val = parseFloat(document.getElementById("sgpa"+i).value);
+        if (!isNaN(val) && val > 0) {
+          total += val;
+          count++;
+        }
+      }
+      if (count === 0) {
+        document.getElementById("cgpa-result").innerText = "Please enter at least one SGPA.";
+        return;
+      }
+      let cgpa = (total / count).toFixed(2);
+      document.getElementById("cgpa-result").innerText = "Your CGPA is: " + cgpa;
+    }
+
+    function resetForm() {
+      for (let i = 1; i <= 8; i++) {
+        document.getElementById("sgpa"+i).value = "";
+      }
+      document.getElementById("cgpa-result").innerText = "";
+      document.getElementById("convert-result").innerText = "";
+      document.getElementById("value").value = "";
+    }
+
+    function toPercentage() {
+      let val = parseFloat(document.getElementById("value").value);
+      if (isNaN(val)) {
+        document.getElementById("convert-result").innerText = "Enter a valid number.";
+        return;
+      }
+      let percent = ((val - 0.5) * 10).toFixed(2);
+      document.getElementById("convert-result").innerText = val + " CGPA = " + percent + "%";
+    }
+
+    function toCGPA() {
+      let val = parseFloat(document.getElementById("value").value);
+      if (isNaN(val)) {
+        document.getElementById("convert-result").innerText = "Enter a valid number.";
+        return;
+      }
+      let cgpa = ((val / 10) + 0.5).toFixed(2);
+      document.getElementById("convert-result").innerText = val + "% = " + cgpa + " CGPA";
+    }
+  </script>
+</body>
+</html>
